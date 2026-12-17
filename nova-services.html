@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nova Services | Futuristic Server Setup</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #020617;
+  --card: rgba(15, 23, 42, 0.7);
+  --accent: #06b6d4;
+  --accent2: #3b82f6;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: var(--bg) url('imagine_images/bdfa920d-fbce-45f4-8ae3-3b71873699c3.jpg') center/cover fixed;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+.overlay { background: linear-gradient(180deg, rgba(2,6,23,0.85) 0%, rgba(2,6,23,0.95) 100%); min-height:100vh; }
+header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.5rem 5%; backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(6,182,212,0.2);
+  position: sticky; top:0; z-index:100;
+}
+.logo { display:flex; align-items:center; gap:12px; font-family:'Orbitron'; font-weight:700; font-size:1.5rem; }
+.logo img { width:48px; height:48px; border-radius:12px; }
+nav a { color:var(--text); text-decoration:none; margin:0 1rem; transition:color .3s; }
+nav a:hover { color:var(--accent); }
+.btn {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: white; padding: 0.75rem 1.5rem; border:none; border-radius:999px;
+  cursor:pointer; font-weight:600; text-decoration:none; display:inline-block;
+  transition: transform .2s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 0 20px rgba(6,182,212,0.5); }
+.hero { text-align: center; padding: 6rem 5% 4rem; }
+.hero h1 { font-family:'Orbitron'; font-size:3.5rem; margin-bottom:1rem; background: linear-gradient(90deg,#06b6d4,#3b82f6); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.hero p { font-size:1.25rem; color:var(--muted); max-width:700px; margin:0 auto 2rem; }
+section { padding: 4rem 5%; }
+.section-title { font-family:'Orbitron'; font-size:2rem; text-align:center; margin-bottom:2rem; color:var(--accent); }
+.grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap:1.5rem; }
+.card {
+  background: var(--card); backdrop-filter: blur(10px);
+  border: 1px solid rgba(6,182,212,0.15); border-radius:16px; padding:1.5rem;
+  transition: transform .3s, border-color .3s;
+}
+.card:hover { transform: translateY(-8px); border-color: var(--accent); }
+.bundle { position:relative; }
+.badge { position:absolute; top:12px; right:12px; background:var(--accent); color:#020617; padding:4px 10px; border-radius:999px; font-size:0.75rem; font-weight:700; }
+.out, .maint { opacity:0.6; }
+.price { font-size:1.5rem; font-weight:700; color:var(--accent); margin:0.5rem 0; }
+form { max-width:600px; margin:0 auto; }
+input, textarea, select {
+  width:100%; padding:0.9rem; margin:0.5rem 0; background:rgba(15,23,42,0.8);
+  border:1px solid rgba(6,182,212,0.3); border-radius:8px; color:var(--text);
+  font-family:inherit;
+}
+label { font-size:0.9rem; color:var(--muted); }
+.announcement {
+  background: rgba(6,182,212,0.1); border-left:4px solid var(--accent);
+  padding:1rem 1.5rem; margin:1rem 0; border-radius:0 12px 12px 0;
+}
+.faq details { background:var(--card); margin:0.75rem 0; border-radius:12px; padding:1rem; }
+.faq summary { cursor:pointer; font-weight:600; }
+footer { text-align:center; padding:2rem; color:var(--muted); border-top:1px solid rgba(6,182,212,0.2); }
+#adminLink { opacity:0.4; font-size:0.8rem; cursor:pointer; }
+/* Admin styles */
+.admin-overlay { display:none; position:fixed; inset:0; background:rgba(2,6,23,0.95); z-index:200; overflow:auto; padding:2rem; }
+.admin-box { max-width:900px; margin:0 auto; background:rgba(15,23,42,0.9); border-radius:16px; padding:2rem; border:1px solid rgba(6,182,212,0.2); }
+.tabs { display:flex; gap:1rem; margin-bottom:1.5rem; flex-wrap:wrap; }
+.tab { padding:0.5rem 1rem; background:#1e293b; border-radius:8px; cursor:pointer; }
+.tab.active { background:#06b6d4; color:#020617; }
+.admin-section { display:none; }
+.admin-section.active { display:block; }
+.item { background:rgba(30,41,59,0.6); padding:1rem; margin:0.5rem 0; border-radius:8px; }
+.btn-small { width:auto; padding:0.4rem 0.8rem; margin:0.25rem; display:inline-block; }
+</style>
+</head>
+<body>
+<div class="overlay" id="publicSite">
+<header>
+  <div class="logo">
+    <img src="imagine_images/d2adec60-010c-4fff-8e87-d6fa7391e817.jpg" alt="Nova Logo">
+    NOVA
+  </div>
+  <nav>
+    <a href="#services">Services</a>
+    <a href="#bundles">Bundles</a>
+    <a href="#announcements">Announcements</a>
+    <a href="#faq">FAQ</a>
+    <a href="#order">Order</a>
+    <a href="#bugs">Report Bug</a>
+  </nav>
+  <a href="https://discord.gg/eeAafny6cf" class="btn" target="_blank">Join Discord</a>
+</header>
+
+<section class="hero">
+  <h1>Next-Gen Discord Servers</h1>
+  <p>Professional setup, automation, and custom systems by Nova Services. Built for communities that want more.</p>
+  <a href="#bundles" class="btn">View Bundles</a>
+</section>
+
+<section id="services">
+  <h2 class="section-title">What We Build</h2>
+  <div class="grid">
+    <div class="card"><h3>Server Design</h3><p>Categories, channels, roles, permissions, and clean structure that scales.</p></div>
+    <div class="card"><h3>Automation</h3><p>Tickets, moderation bots, applications, logging, and utility systems.</p></div>
+    <div class="card"><h3>Custom Systems</h3><p>Unique workflows and features tailored to your community needs.</p></div>
+  </div>
+</section>
+
+<section id="bundles">
+  <h2 class="section-title">Bundles</h2>
+  <div class="grid" id="bundleGrid"></div>
+</section>
+
+<section id="announcements">
+  <h2 class="section-title">Announcements</h2>
+  <div id="announcementList"></div>
+</section>
+
+<section id="faq" class="faq">
+  <h2 class="section-title">FAQ</h2>
+  <details><summary>How do payments work?</summary><p>We accept Roblox fruits (Blox Fruits values) or real money. Exact fruits are negotiable as long as the agreed value is met.</p></details>
+  <details><summary>How do I order?</summary><p>Fill the form below or join our Discord and open a ticket. Requirements and final price are confirmed there.</p></details>
+  <details><summary>Can I request custom features?</summary><p>Yes. Custom requirements can be discussed before the order is accepted.</p></details>
+  <details><summary>How long does a build take?</summary><p>Standard packages are usually completed within 24-72 hours after payment and requirements are clear.</p></details>
+</section>
+
+<section id="order">
+  <h2 class="section-title">Place an Order</h2>
+  <form id="orderForm">
+    <label>Your Discord Username</label>
+    <input type="text" id="orderName" required placeholder="e.g. user#0000">
+    <label>Server Name / Idea</label>
+    <input type="text" id="orderServer" required placeholder="What server do you need?">
+    <label>Preferred Bundle</label>
+    <select id="orderBundle"></select>
+    <label>Payment Preference</label>
+    <select id="orderPay"><option>Fruits</option><option>Money</option><option>Either</option></select>
+    <label>Details</label>
+    <textarea id="orderDetails" rows="4" placeholder="Any extra requirements..."></textarea>
+    <button type="submit" class="btn" style="width:100%; margin-top:1rem;">Send Request</button>
+    <p id="orderMsg" style="text-align:center; margin-top:1rem; color:var(--accent);"></p>
+  </form>
+</section>
+
+<section id="bugs">
+  <h2 class="section-title">Report a Bug</h2>
+  <form id="bugForm">
+    <label>Your Discord</label>
+    <input type="text" id="bugName" required>
+    <label>Description</label>
+    <textarea id="bugDesc" rows="4" required placeholder="What went wrong?"></textarea>
+    <button type="submit" class="btn" style="width:100%; margin-top:1rem;">Submit Report</button>
+    <p id="bugMsg" style="text-align:center; margin-top:1rem;"></p>
+  </form>
+</section>
+
+<footer>
+  <p>Nova Services • Professional Server Builds</p>
+  <span id="adminLink" onclick="openAdmin()">Admin</span>
+</footer>
+</div>
+
+<!-- ADMIN PANEL -->
+<div class="admin-overlay" id="adminOverlay">
+  <div class="admin-box">
+    <div id="loginBox">
+      <h1 style="font-family:Orbitron; color:#06b6d4; text-align:center;">Admin Login</h1>
+      <input type="email" id="email" placeholder="Email">
+      <input type="password" id="password" placeholder="Password">
+      <button onclick="login()">Login</button>
+      <p id="loginMsg" style="color:#f87171; text-align:center;"></p>
+      <button onclick="closeAdmin()" style="background:#64748b; margin-top:1rem;">Close</button>
+    </div>
+
+    <div id="panel" style="display:none;">
+      <h1 style="font-family:Orbitron; color:#06b6d4; text-align:center;">Nova Control Center</h1>
+      <div class="tabs">
+        <div class="tab active" onclick="showTab('ann')">Announcements</div>
+        <div class="tab" onclick="showTab('bun')">Bundles</div>
+        <div class="tab" onclick="showTab('ord')">Orders</div>
+        <div class="tab" onclick="showTab('bug')">Bugs</div>
+        <div class="tab" onclick="showTab('log')">Server Logs</div>
+        <div class="tab" onclick="showTab('adm')">Admins</div>
+      </div>
+
+      <div id="ann" class="admin-section active">
+        <h2>Announcements</h2>
+        <textarea id="newAnn" rows="3" placeholder="New announcement..."></textarea>
+        <button onclick="addAnn()">Publish</button>
+        <div id="annList"></div>
+      </div>
+
+      <div id="bun" class="admin-section">
+        <h2>Manage Bundles</h2>
+        <input id="bName" placeholder="Name">
+        <input id="bPrice" placeholder="Price (e.g. $20 / 3 Fruits)">
+        <textarea id="bDesc" rows="2" placeholder="Description"></textarea>
+        <button onclick="addBundle()">Add Bundle</button>
+        <div id="bunList"></div>
+      </div>
+
+      <div id="ord" class="admin-section">
+        <h2>Incoming Orders</h2>
+        <div id="ordList"></div>
+      </div>
+
+      <div id="bug" class="admin-section">
+        <h2>Bug Reports</h2>
+        <div id="bugList"></div>
+      </div>
+
+      <div id="log" class="admin-section">
+        <h2>Server Name Logs</h2>
+        <input id="logName" placeholder="Server name to log">
+        <button onclick="addLog()">Add Log</button>
+        <div id="logList"></div>
+      </div>
+
+      <div id="adm" class="admin-section">
+        <h2>Add Admin</h2>
+        <input id="newEmail" placeholder="Email">
+        <input id="newPass" placeholder="Password">
+        <button onclick="addAdmin()">Add Admin</button>
+        <div id="admList"></div>
+      </div>
+
+      <button onclick="logout()" style="margin-top:2rem; background:#ef4444;">Logout</button>
+      <button onclick="closeAdmin()" style="background:#64748b; margin-top:0.5rem;">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const HARDCODED = [
+  { email: "big.bro3032013@hotmail.com", pass: "NovaAdmin#Secure2026!" },
+  { email: "blaxmodric@gmail.com", pass: "LeBronlikegoon" },
+  { email: "bob889255@gmail.com", pass: "nobleralph2011abubloxfruits" }
+];
+
+const defaultBundles = [
+  { id:1, name:"Starter Setup", price:"$15 / 2 Fruits", desc:"Basic structure, roles, and 5 channels.", status:"available", discount:0 },
+  { id:2, name:"Pro Automation", price:"$35 / 5 Fruits", desc:"Full design + tickets, moderation, and logging.", status:"available", discount:0 },
+  { id:3, name:"Elite Custom", price:"$60 / 8 Fruits", desc:"Everything plus custom systems and unique features.", status:"available", discount:0 }
+];
+const defaultAnnouncements = [
+  { id:1, text:"Welcome to Nova Services! New futuristic site is live. Join our Discord for updates.", date: new Date().toISOString() }
+];
+
+function load(key, def) {
+  const d = localStorage.getItem(key);
+  return d ? JSON.parse(d) : def;
+}
+function save(key, data) { localStorage.setItem(key, JSON.stringify(data)); }
+
+let bundles = load('bundles', defaultBundles);
+let announcements = load('announcements', defaultAnnouncements);
+let orders = load('orders', []);
+let bugs = load('bugs', []);
+let logs = load('serverLogs', []);
+let admins = load('admins', HARDCODED);
+
+function renderBundles() {
+  const grid = document.getElementById('bundleGrid');
+  const select = document.getElementById('orderBundle');
+  grid.innerHTML = '';
+  select.innerHTML = '<option value="">Select a bundle</option>';
+  bundles.forEach(b => {
+    if (b.status === 'removed') return;
+    const card = document.createElement('div');
+    card.className = 'card bundle' + (b.status !== 'available' ? ' ' + b.status : '');
+    let badge = '';
+    if (b.status === 'out') badge = '<span class="badge">Out of Stock</span>';
+    if (b.status === 'maint') badge = '<span class="badge">Maintenance</span>';
+    if (b.discount > 0) badge += `<span class="badge" style="top:40px;">-${b.discount}%</span>`;
+    card.innerHTML = `${badge}<h3>${b.name}</h3><div class="price">${b.price}</div><p>${b.desc}</p>`;
+    grid.appendChild(card);
+    if (b.status === 'available') {
+      const opt = document.createElement('option');
+      opt.value = b.name;
+      opt.textContent = b.name;
+      select.appendChild(opt);
+    }
+  });
+}
+
+function renderAnnouncements() {
+  const list = document.getElementById('announcementList');
+  list.innerHTML = '';
+  announcements.slice().reverse().forEach(a => {
+    const div = document.createElement('div');
+    div.className = 'announcement';
+    div.innerHTML = `<strong>${new Date(a.date).toLocaleDateString()}</strong><br>${a.text}`;
+    list.appendChild(div);
+  });
+}
+
+const COOLDOWN = 10 * 60 * 60 * 1000;
+document.getElementById('orderForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const last = localStorage.getItem('lastOrder');
+  if (last && Date.now() - last < COOLDOWN) {
+    document.getElementById('orderMsg').textContent = 'Please wait 10 hours between orders.';
+    return;
+  }
+  const order = {
+    id: Date.now(),
+    name: document.getElementById('orderName').value,
+    server: document.getElementById('orderServer').value,
+    bundle: document.getElementById('orderBundle').value,
+    pay: document.getElementById('orderPay').value,
+    details: document.getElementById('orderDetails').value,
+    date: new Date().toISOString()
+  };
+  orders.push(order);
+  save('orders', orders);
+  localStorage.setItem('lastOrder', Date.now());
+  document.getElementById('orderMsg').textContent = 'Request sent! Check Discord for confirmation.';
+  e.target.reset();
+});
+
+document.getElementById('bugForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const bug = {
+    id: Date.now(),
+    name: document.getElementById('bugName').value,
+    desc: document.getElementById('bugDesc').value,
+    date: new Date().toISOString()
+  };
+  bugs.push(bug);
+  save('bugs', bugs);
+  document.getElementById('bugMsg').textContent = 'Bug report submitted. Thank you!';
+  e.target.reset();
+});
+
+function openAdmin() {
+  document.getElementById('adminOverlay').style.display = 'block';
+}
+function closeAdmin() {
+  document.getElementById('adminOverlay').style.display = 'none';
+}
+
+function login() {
+  const e = document.getElementById('email').value.toLowerCase();
+  const p = document.getElementById('password').value;
+  const found = admins.find(a => a.email.toLowerCase() === e && a.pass === p);
+  if (found) {
+    document.getElementById('loginBox').style.display = 'none';
+    document.getElementById('panel').style.display = 'block';
+    renderAdmin();
+  } else {
+    document.getElementById('loginMsg').textContent = 'Invalid credentials';
+  }
+}
+
+function logout() {
+  document.getElementById('panel').style.display = 'none';
+  document.getElementById('loginBox').style.display = 'block';
+  document.getElementById('email').value = '';
+  document.getElementById('password').value = '';
+}
+
+function showTab(id) {
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function addAnn() {
+  const text = document.getElementById('newAnn').value.trim();
+  if (!text) return;
+  announcements.push({ id:Date.now(), text, date:new Date().toISOString() });
+  save('announcements', announcements);
+  document.getElementById('newAnn').value = '';
+  renderAnnouncements();
+  renderAdmin();
+}
+
+function addBundle() {
+  const name = document.getElementById('bName').value;
+  const price = document.getElementById('bPrice').value;
+  const desc = document.getElementById('bDesc').value;
+  if (!name || !price) return;
+  bundles.push({ id:Date.now(), name, price, desc, status:'available', discount:0 });
+  save('bundles', bundles);
+  document.getElementById('bName').value = '';
+  document.getElementById('bPrice').value = '';
+  document.getElementById('bDesc').value = '';
+  renderBundles();
+  renderAdmin();
+}
+
+function setStatus(id, status) {
+  const b = bundles.find(x => x.id === id);
+  if (b) { b.status = status; save('bundles', bundles); renderBundles(); renderAdmin(); }
+}
+
+function setDiscount(id) {
+  const d = prompt('Discount % (0-100)');
+  if (d !== null) {
+    const b = bundles.find(x => x.id === id);
+    if (b) { b.discount = parseInt(d)||0; save('bundles', bundles); renderBundles(); renderAdmin(); }
+  }
+}
+
+function removeBundle(id) {
+  if (confirm('Remove this bundle?')) {
+    bundles = bundles.filter(x => x.id !== id);
+    save('bundles', bundles);
+    renderBundles();
+    renderAdmin();
+  }
+}
+
+function addLog() {
+  const name = document.getElementById('logName').value.trim();
+  if (!name) return;
+  logs.push({ name, date: new Date().toISOString() });
+  save('serverLogs', logs);
+  document.getElementById('logName').value = '';
+  renderAdmin();
+}
+
+function addAdmin() {
+  const email = document.getElementById('newEmail').value.trim();
+  const pass = document.getElementById('newPass').value;
+  if (!email || !pass) return;
+  admins.push({ email, pass });
+  save('admins', admins);
+  document.getElementById('newEmail').value = '';
+  document.getElementById('newPass').value = '';
+  renderAdmin();
+}
+
+function renderAdmin() {
+  document.getElementById('annList').innerHTML = announcements.slice().reverse().map(a => `<div class="item">${a.text} <small>(${new Date(a.date).toLocaleString()})</small></div>`).join('');
+  document.getElementById('bunList').innerHTML = bundles.map(b => `
+    <div class="item">
+      <strong>${b.name}</strong> - ${b.price} (${b.status}) ${b.discount>0?'-'+b.discount+'%':''}<br>${b.desc}
+      <br>
+      <button class="btn-small" onclick="setStatus(${b.id},'available')">Available</button>
+      <button class="btn-small" onclick="setStatus(${b.id},'out')">Out of Stock</button>
+      <button class="btn-small" onclick="setStatus(${b.id},'maint')">Maintenance</button>
+      <button class="btn-small" onclick="setDiscount(${b.id})">Discount</button>
+      <button class="btn-small" onclick="removeBundle(${b.id})" style="background:#ef4444;">Remove</button>
+    </div>
+  `).join('');
+  document.getElementById('ordList').innerHTML = orders.slice().reverse().map(o => `
+    <div class="item">
+      <strong>${o.name}</strong> wants <em>${o.server}</em> (${o.bundle || 'custom'})<br>
+      Payment: ${o.pay} | ${o.details}<br>
+      <small>${new Date(o.date).toLocaleString()}</small>
+    </div>
+  `).join('') || '<p>No orders yet.</p>';
+  document.getElementById('bugList').innerHTML = bugs.slice().reverse().map(b => `
+    <div class="item"><strong>${b.name}</strong>: ${b.desc}<br><small>${new Date(b.date).toLocaleString()}</small></div>
+  `).join('') || '<p>No bugs reported.</p>';
+  document.getElementById('logList').innerHTML = logs.slice().reverse().map(l => `<div class="item">${l.name} - ${new Date(l.date).toLocaleString()}</div>`).join('') || '<p>No logs.</p>';
+  document.getElementById('admList').innerHTML = admins.map(a => `<div class="item">${a.email}</div>`).join('');
+}
+
+renderBundles();
+renderAnnouncements();
+</script>
+</body>
+</html>
